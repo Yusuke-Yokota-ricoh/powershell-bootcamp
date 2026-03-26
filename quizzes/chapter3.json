@@ -1,0 +1,96 @@
+{
+  "title": "オブジェクト操作",
+  "chapter": 3,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "パイプライン内で現在の要素を表す変数は？",
+      "choices": [
+        "$this",
+        "$current",
+        "$_",
+        "$item"
+      ],
+      "correct": 2,
+      "explanation": "パイプライン内では $_ が現在の要素を表します。例: 1..10 | ForEach-Object { $_ * 2 }"
+    },
+    {
+      "type": "true_false",
+      "question": "PowerShellはオブジェクト指向のシェルである。",
+      "correct": true,
+      "explanation": "PowerShellはオブジェクトを扱うシェルです。bash等のテキストシェルとは異なります。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "条件に合う要素だけを抽出するコマンドレットは？",
+      "choices": [
+        "Filter-Object",
+        "Where-Object",
+        "Select-Object",
+        "Find-Object"
+      ],
+      "correct": 1,
+      "explanation": "Where-Object でフィルタリングします。例: 1..10 | Where-Object { $_ -gt 5 }"
+    },
+    {
+      "type": "fill_blank",
+      "question": "パイプラインでコマンドをつなぐ記号は？（例: Get-ChildItem ___ Sort-Object）",
+      "correct": ["|"],
+      "explanation": "パイプライン（|）でコマンドをつなぎます。左のコマンドの出力が右のコマンドの入力になります。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "特定のプロパティだけを選択するコマンドレットは？",
+      "choices": [
+        "Pick-Object",
+        "Select-Object",
+        "Choose-Object",
+        "Get-Property"
+      ],
+      "correct": 1,
+      "explanation": "Select-Object でプロパティを選択します。例: Get-Process | Select-Object Name, Id"
+    },
+    {
+      "type": "true_false",
+      "question": "Where-Object と Select-Object は同じ機能を持つ。",
+      "correct": false,
+      "explanation": "Where-Objectはフィルタリング、Select-Objectはプロパティ選択です。機能が異なります。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "配列をソートするコマンドレットは？",
+      "choices": [
+        "Sort-Object",
+        "Order-Object",
+        "Arrange-Object",
+        "Organize-Object"
+      ],
+      "correct": 0,
+      "explanation": "Sort-Object でソートします。-Descending で降順にできます。"
+    },
+    {
+      "type": "fill_blank",
+      "question": "統計情報（合計、平均など）を計算するコマンドレットは？（例: 1..10 | ___-Object -Sum）",
+      "correct": ["Measure"],
+      "explanation": "Measure-Object で統計情報を計算します。-Sum, -Average, -Maximum, -Minimumなどが使えます。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "次のうち、正しいパイプラインの使い方は？",
+      "choices": [
+        "1..10 > Where-Object { $_ -gt 5 }",
+        "1..10 -> Where-Object { $_ -gt 5 }",
+        "1..10 | Where-Object { $_ -gt 5 }",
+        "1..10 >> Where-Object { $_ -gt 5 }"
+      ],
+      "correct": 2,
+      "explanation": "パイプライン演算子は | です。例: 1..10 | Where-Object { $_ -gt 5 }"
+    },
+    {
+      "type": "true_false",
+      "question": "ForEach-Object は foreach 文より常に高速である。",
+      "correct": false,
+      "explanation": "実は逆です。foreach 文の方が ForEach-Object より高速です。大量データではパフォーマンス差が出ます。"
+    }
+  ]
+}

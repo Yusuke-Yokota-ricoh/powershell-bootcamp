@@ -118,6 +118,9 @@ code exercises/ch01-basics-level4.ps1   # ★★★★ 応用
 
 # 解答例を確認
 pwsh exercises/solutions/ch01-basics-level1.ps1
+
+# クイズで理解度チェック
+pwsh tools/quiz.ps1 -Chapter 1
 ```
 
 ### 関数とスクリプト（02-functions.md対応）
@@ -265,36 +268,31 @@ PowerShell/
 ├── 04-files.md                  # 第4章: ファイル操作
 ├── 05-advanced.md               # 第5章: 高度なトピック
 │
-├── CHEATSHEET.md                # クイックリファレンス（印刷推奨）
-├── WORKSHOP.md                  # ワークショップ進行ガイド（講師用）
-├── PROGRESS.md                  # 学習進捗チェックリスト
-├── COMMON-ERRORS.md             # よくあるエラーと解決方法
-├── validate.ps1                 # 自動テスト・採点ツール
+├── docs/                        # 📚 参考資料・ガイド
+│   ├── GUIDES.md                # 学習・指導の総合ガイド
+│   ├── CHEATSHEET.md            # クイックリファレンス
+│   ├── COMMON-ERRORS.md         # よくあるエラー集
+│   └── PROGRESS.md              # 学習進捗チェックリスト
 │
 ├── examples/                    # サンプルコード（実行可能）
-│   ├── 01-hello.ps1            # Hello World
-│   ├── 02-variables.ps1        # 変数とデータ型
-│   ├── 03-loops.ps1            # ループ
-│   ├── 04-conditionals.ps1     # 条件分岐
-│   ├── 05-functions.ps1        # 関数の例
-│   ├── 06-objects.ps1          # オブジェクト操作の例
-│   ├── 07-files.ps1            # ファイル操作の例
-│   └── 08-advanced.ps1         # 高度なトピックの例
+│   ├── 01-hello.ps1 ... 08-advanced.ps1
 │
 ├── exercises/                   # 練習問題
-│   ├── ch01-basics-level1.ps1   # 第1章: レベル1
-│   ├── ch01-basics-level2.ps1   # 第1章: レベル2
-│   ├── ch01-basics-level3.ps1   # 第1章: レベル3
-│   ├── ch01-basics-level4.ps1   # 第1章: レベル4
-│   ├── ch02-functions-level1.ps1  # 第2章: レベル1
-│   ├── ... (同様に ch02〜ch05)
+│   ├── ch01-basics-level1.ps1 ... ch05-advanced-level4.ps1
 │   ├── final-project.ps1        # 統合演習プロジェクト
 │   └── solutions/               # 解答例（全20ファイル）
 │
-└── templates/                   # ライブコーディング用テンプレート
-    ├── README.md                # テンプレートの使い方
-    ├── live-coding-01-basics.ps1     # 第1章用
-    └── live-coding-03-pipeline.ps1   # 第3章用
+├── templates/                   # ライブコーディング用テンプレート
+│   ├── README.md
+│   ├── live-coding-01-basics.ps1
+│   └── live-coding-03-pipeline.ps1
+│
+├── quizzes/                     # クイズデータ（JSON）
+│   ├── chapter1.json ... chapter5.json
+│
+└── tools/                       # 🛠️ ツール
+    ├── validate.ps1             # 自動テスト・採点ツール
+    └── quiz.ps1                 # インタラクティブクイズ
 ```
 
 ## トラブルシューティング
@@ -331,30 +329,49 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 ```
 
-## 🎓 ハンズオン・ワークショップ用資料
+## 🎓 学習形式別ガイド
 
-このリポジトリはハンズオン形式の学習に最適化されています。
+このリポジトリは、個人学習・ワークショップ・勉強会すべてに対応しています。
 
-### 講師向け資料
-- **[WORKSHOP.md](WORKSHOP.md)** - ワークショップ進行ガイド（タイムテーブル、教え方のコツ）
+### 📖 総合ガイド
+- **[docs/GUIDES.md](docs/GUIDES.md)** - 学習・指導の総合ガイド
+  - **セクション1**: 個人学習ガイド（自分のペースで学ぶ）
+  - **セクション2**: ワークショップガイド（講師向け・大人数）
+  - **セクション3**: 勉強会ガイド（少人数エンジニア向け）
+
+### 📚 参考資料
+- **[docs/CHEATSHEET.md](docs/CHEATSHEET.md)** - 1ページクイックリファレンス（印刷推奨）
+- **[docs/COMMON-ERRORS.md](docs/COMMON-ERRORS.md)** - よくあるエラー20選と解決方法
+- **[docs/PROGRESS.md](docs/PROGRESS.md)** - 学習進捗チェックリスト
+
+### 🛠️ ツール
+- **[tools/validate.ps1](tools/validate.ps1)** - 練習問題の自動テスト・採点ツール
+  ```bash
+  # すべてテスト
+  pwsh tools/validate.ps1 -All
+
+  # 特定の問題をテスト
+  pwsh tools/validate.ps1 -Chapter 1 -Level 1
+  ```
+
+- **[tools/quiz.ps1](tools/quiz.ps1)** - インタラクティブクイズ（理解度チェック）
+  ```bash
+  # 第1章のクイズ
+  pwsh tools/quiz.ps1 -Chapter 1
+
+  # 全章のクイズ
+  pwsh tools/quiz.ps1 -All
+
+  # ランダム順で出題
+  pwsh tools/quiz.ps1 -Chapter 1 -Random
+  ```
+
+  **各章10問×5章=全50問を収録！** 選択式、正誤問題、穴埋めで楽しく学習
+
+### 🎨 テンプレート
 - **[templates/](templates/)** - ライブコーディング用テンプレート
   - [live-coding-01-basics.ps1](templates/live-coding-01-basics.ps1) - 基本構文
   - [live-coding-03-pipeline.ps1](templates/live-coding-03-pipeline.ps1) - パイプライン
-
-### 学習者向け資料
-- **[CHEATSHEET.md](CHEATSHEET.md)** - 1ページクイックリファレンス（印刷推奨）
-- **[PROGRESS.md](PROGRESS.md)** - 学習進捗チェックリスト
-- **[COMMON-ERRORS.md](COMMON-ERRORS.md)** - よくあるエラーと解決方法
-
-### ツール
-- **[validate.ps1](validate.ps1)** - 練習問題の自動テスト・採点ツール
-  ```bash
-  # すべてテスト
-  pwsh validate.ps1 -All
-
-  # 特定の問題をテスト
-  pwsh validate.ps1 -Chapter 1 -Level 1
-  ```
 
 ### 統合演習
 - **[exercises/final-project.ps1](exercises/final-project.ps1)** - 全章の知識を使う実践プロジェクト

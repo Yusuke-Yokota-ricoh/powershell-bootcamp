@@ -12,7 +12,8 @@ Write-Host ""
 
 # 作業ディレクトリの設定
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$exercisesDir = Join-Path $scriptDir "exercises"
+$rootDir = Split-Path -Parent $scriptDir
+$exercisesDir = Join-Path $rootDir "exercises"
 $solutionsDir = Join-Path $exercisesDir "solutions"
 
 # テスト結果を格納
@@ -73,6 +74,9 @@ function Test-Specific {
         return
     }
 
+    # 章番号を2桁にフォーマット
+    $chapterNum = "{0:D2}" -f [int]$chapterNum
+
     $fileName = "ch${chapterNum}-*-level${Level}.ps1"
     $files = Get-ChildItem -Path $solutionsDir -Filter $fileName
 
@@ -105,14 +109,14 @@ function Test-All {
 # 使い方を表示
 function Show-Usage {
     Write-Host "使い方:" -ForegroundColor Cyan
-    Write-Host "  pwsh validate.ps1 -All                    # すべてテスト"
-    Write-Host "  pwsh validate.ps1 -Chapter ch01 -Level 1  # 特定の問題をテスト"
-    Write-Host "  pwsh validate.ps1 -Chapter 2 -Level 3     # 第2章レベル3をテスト"
+    Write-Host "  pwsh tools/validate.ps1 -All                    # すべてテスト"
+    Write-Host "  pwsh tools/validate.ps1 -Chapter ch01 -Level 1  # 特定の問題をテスト"
+    Write-Host "  pwsh tools/validate.ps1 -Chapter 2 -Level 3     # 第2章レベル3をテスト"
     Write-Host ""
     Write-Host "例:" -ForegroundColor Cyan
-    Write-Host "  pwsh validate.ps1 -All"
-    Write-Host "  pwsh validate.ps1 -Chapter ch01 -Level 1"
-    Write-Host "  pwsh validate.ps1 -Chapter 3 -Level 2"
+    Write-Host "  pwsh tools/validate.ps1 -All"
+    Write-Host "  pwsh tools/validate.ps1 -Chapter ch01 -Level 1"
+    Write-Host "  pwsh tools/validate.ps1 -Chapter 3 -Level 2"
     Write-Host ""
 }
 

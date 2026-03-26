@@ -1,0 +1,96 @@
+{
+  "title": "関数とスクリプト",
+  "chapter": 2,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "PowerShellで推奨される関数の命名規則は？",
+      "choices": [
+        "camelCase (例: getUserInfo)",
+        "動詞-名詞 (例: Get-UserInfo)",
+        "snake_case (例: get_user_info)",
+        "PascalCase (例: GetUserInfo)"
+      ],
+      "correct": 1,
+      "explanation": "PowerShellでは「動詞-名詞」形式が推奨されます。例: Get-User, Set-Config, New-File"
+    },
+    {
+      "type": "true_false",
+      "question": "PowerShellの関数では、return文を書かなくても値を返すことができる。",
+      "correct": true,
+      "explanation": "PowerShellでは関数内で出力されたすべての値が自動的に戻り値になります（暗黙的な戻り値）。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Write-Hostの出力は関数の戻り値になる？",
+      "choices": [
+        "なる",
+        "ならない",
+        "場合による",
+        "設定で変更できる"
+      ],
+      "correct": 1,
+      "explanation": "Write-Hostは画面への表示専用で、戻り値にはなりません。戻り値にするには値を直接書くか return を使います。"
+    },
+    {
+      "type": "fill_blank",
+      "question": "関数でパラメータを定義するために使うブロックは？（例: ___ ( $Name ) ）",
+      "correct": ["param"],
+      "explanation": "パラメータは param() ブロックで定義します。例: param($Name, $Age)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "グローバル変数を定義する正しい方法は？",
+      "choices": [
+        "$var = \"値\"",
+        "$global:var = \"値\"",
+        "global $var = \"値\"",
+        "var $global = \"値\""
+      ],
+      "correct": 1,
+      "explanation": "グローバルスコープの変数は $global: を使います。例: $global:GlobalVar = \"値\""
+    },
+    {
+      "type": "true_false",
+      "question": "関数内で定義した変数は、関数外からアクセスできる。",
+      "correct": false,
+      "explanation": "関数内の変数はローカルスコープなので、関数外からはアクセスできません。グローバルにするには $global: が必要です。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "必須パラメータを定義する正しい方法は？",
+      "choices": [
+        "param([Required]$Name)",
+        "param([Parameter(Mandatory=$true)]$Name)",
+        "param([Mandatory]$Name)",
+        "param($Name, mandatory=$true)"
+      ],
+      "correct": 1,
+      "explanation": "[Parameter(Mandatory=$true)] を使って必須パラメータを定義します。"
+    },
+    {
+      "type": "fill_blank",
+      "question": "スクリプトファイルの拡張子は？（例: myscript.___）",
+      "correct": ["ps1", ".ps1"],
+      "explanation": "PowerShellスクリプトファイルの拡張子は .ps1 です。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "次のうち、正しい関数定義は？",
+      "choices": [
+        "def Get-Data() { }",
+        "function Get-Data { }",
+        "func Get-Data { }",
+        "fn Get-Data { }"
+      ],
+      "correct": 1,
+      "explanation": "PowerShellでは function キーワードを使います。例: function Get-Data { ... }"
+    },
+    {
+      "type": "true_false",
+      "question": "Linux/macOSでは、.ps1ファイルの先頭に #!/usr/bin/env pwsh を書くと直接実行できる。",
+      "correct": true,
+      "explanation": "シェバン（#!/usr/bin/env pwsh）を書き、実行権限を付与すれば、./script.ps1 で直接実行できます。"
+    }
+  ]
+}

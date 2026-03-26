@@ -1,0 +1,96 @@
+{
+  "title": "ファイル操作",
+  "chapter": 4,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "ファイルとディレクトリの一覧を取得するコマンドレットは？",
+      "choices": [
+        "List-Item",
+        "Get-ChildItem",
+        "Show-Files",
+        "Dir-List"
+      ],
+      "correct": 1,
+      "explanation": "Get-ChildItem (エイリアス: ls, dir) でファイル一覧を取得します。"
+    },
+    {
+      "type": "true_false",
+      "question": "クロスプラットフォーム対応のため、パスは Join-Path を使って結合すべきである。",
+      "correct": true,
+      "explanation": "Join-Path を使うとOSに応じて適切な区切り文字（/ または \\）が使われます。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ファイルの内容を読み込むコマンドレットは？",
+      "choices": [
+        "Read-File",
+        "Get-Content",
+        "Load-File",
+        "Open-File"
+      ],
+      "correct": 1,
+      "explanation": "Get-Content でファイルの内容を読み込みます。例: Get-Content \"file.txt\""
+    },
+    {
+      "type": "fill_blank",
+      "question": "ファイルやディレクトリの存在を確認するコマンドレットは？（例: ___-Path \"file.txt\"）",
+      "correct": ["Test"],
+      "explanation": "Test-Path で存在を確認します。存在すれば $true、なければ $false を返します。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ファイルに内容を上書きするコマンドレットは？",
+      "choices": [
+        "Write-Content",
+        "Set-Content",
+        "Put-Content",
+        "Save-Content"
+      ],
+      "correct": 1,
+      "explanation": "Set-Content で上書きします。Add-Content は追記です。"
+    },
+    {
+      "type": "true_false",
+      "question": "Remove-Item -Recurse は削除を取り消すことができる。",
+      "correct": false,
+      "explanation": "Remove-Item -Recurse は取り消せません。実行前に必ず確認してください！"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ファイル内のテキストを検索するコマンドレットは？（grep相当）",
+      "choices": [
+        "Find-String",
+        "Search-String",
+        "Select-String",
+        "Get-Pattern"
+      ],
+      "correct": 2,
+      "explanation": "Select-String でテキスト検索します。例: Select-String -Path \"*.log\" -Pattern \"error\""
+    },
+    {
+      "type": "fill_blank",
+      "question": "ホームディレクトリを表す環境変数は？（例: Join-Path ___ \"Documents\"）",
+      "correct": ["$HOME", "$Env:HOME", "$env:HOME"],
+      "explanation": "$HOME でホームディレクトリにアクセスできます。クロスプラットフォーム対応です。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ファイルをコピーするコマンドレットは？",
+      "choices": [
+        "Copy-Item",
+        "Copy-File",
+        "Duplicate-Item",
+        "Clone-Item"
+      ],
+      "correct": 0,
+      "explanation": "Copy-Item でファイルやディレクトリをコピーします。-Recurse で再帰的にコピー可能。"
+    },
+    {
+      "type": "true_false",
+      "question": "Windows/Linux/macOSで動作するスクリプトを書くには、パスの区切り文字を / に統一すればよい。",
+      "correct": false,
+      "explanation": "ハードコードせず、Join-Path, Split-Path, $HOME などを使ってクロスプラットフォーム対応します。"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "title": "高度なトピック",
+  "chapter": 5,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "エラーをキャッチするために使うブロックは？",
+      "choices": [
+        "try-catch",
+        "if-error",
+        "error-handle",
+        "on-error"
+      ],
+      "correct": 0,
+      "explanation": "try-catch-finally でエラーハンドリングを行います。例: try { ... } catch { ... }"
+    },
+    {
+      "type": "true_false",
+      "question": "finally ブロックは、エラーの有無に関わらず必ず実行される。",
+      "correct": true,
+      "explanation": "finally ブロックは必ず実行されるため、クリーンアップ処理に最適です。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "正規表現でマッチングを行う演算子は？",
+      "choices": [
+        "-regex",
+        "-match",
+        "-pattern",
+        "-find"
+      ],
+      "correct": 1,
+      "explanation": "-match で正規表現マッチングを行います。例: $text -match \"\\d+\""
+    },
+    {
+      "type": "fill_blank",
+      "question": "実行時間を計測するコマンドレットは？（例: ___-Command { ... }）",
+      "correct": ["Measure"],
+      "explanation": "Measure-Command で実行時間を計測します。パフォーマンスチューニングに有用です。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "正規表現で「1桁以上の数字」を表すパターンは？",
+      "choices": [
+        "\\n+",
+        "\\d+",
+        "\\w+",
+        "\\s+"
+      ],
+      "correct": 1,
+      "explanation": "\\d+ は1桁以上の数字にマッチします。\\d は1桁、+ は1回以上の繰り返しを意味します。"
+    },
+    {
+      "type": "true_false",
+      "question": "パフォーマンスの観点から、foreach 文は ForEach-Object より高速である。",
+      "correct": true,
+      "explanation": "foreach 文の方が ForEach-Object よりも高速です。大量データを扱う場合は foreach 文を推奨。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "モジュールファイルの拡張子は？",
+      "choices": [
+        ".ps1",
+        ".psm1",
+        ".psd1",
+        ".psmodule"
+      ],
+      "correct": 1,
+      "explanation": "モジュールファイルは .psm1 です。.psd1 はマニフェストファイルです。"
+    },
+    {
+      "type": "fill_blank",
+      "question": "詳細な出力を表示するために使うコマンドは？（例: ___-Verbose \"詳細情報\"）",
+      "correct": ["Write"],
+      "explanation": "Write-Verbose で詳細情報を出力します。-Verbose フラグで表示/非表示を切り替えられます。"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "並列処理を行うための PowerShell 7+ の機能は？",
+      "choices": [
+        "ForEach-Object -Async",
+        "ForEach-Object -Parallel",
+        "Parallel-ForEach",
+        "Start-Parallel"
+      ],
+      "correct": 1,
+      "explanation": "ForEach-Object -Parallel で並列処理ができます（PowerShell 7以降）。"
+    },
+    {
+      "type": "true_false",
+      "question": "正規表現の置換では、シングルクォートを使うとエスケープが不要になる。",
+      "correct": true,
+      "explanation": "シングルクォートではリテラル文字列として扱われるため、$ などのエスケープが不要です。"
+    }
+  ]
+}
