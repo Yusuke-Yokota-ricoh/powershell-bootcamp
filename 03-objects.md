@@ -2,6 +2,17 @@
 
 この章で学ぶ内容は、すべてクロスプラットフォーム（Windows/Linux/macOS）で動作します。
 
+## この章で学ぶこと
+
+- ✅ オブジェクトとプロパティ・メソッド
+- ✅ パイプライン（`|`）の使い方
+- ✅ Where-Object（フィルタリング）
+- ✅ Select-Object（プロパティ選択）
+- ✅ ForEach-Object、Sort-Object、Group-Object
+- ✅ PSCustomObject の作成
+
+所要時間: 約50分
+
 ## 1. PowerShellのオブジェクト指向
 
 PowerShellは**オブジェクト指向**のシェルです。他のシェル（bash、zshなど）がテキストを扱うのに対し、PowerShellは**オブジェクト**を扱います。
@@ -462,6 +473,25 @@ pwsh exercises/solutions/ch03-objects-level1.ps1
 2. 配列 `@(3, 1, 4, 1, 5, 9, 2, 6)` をソートして、上位3つを取得してください
 3. 文字列の配列から、長さが5文字以上のものだけをフィルタリングしてください
 4. 1から10までの合計を `Measure-Object` で計算してください
+
+## この章で学んだこと
+
+✅ **オブジェクト指向**: PowerShellはテキストではなくオブジェクトを扱う
+✅ **パイプライン**: `|` で処理をつなげる、`$_` は現在の要素
+✅ **Where-Object**: 条件でフィルタリング（`Where-Object { $_ -gt 10 }`）
+✅ **Select-Object**: プロパティ選択、最初/最後の要素取得
+✅ **ForEach-Object**: 各要素に処理を適用
+✅ **Sort-Object**: ソート（`-Descending` で降順）
+✅ **Measure-Object**: 合計、平均、最大、最小を計算
+✅ **PSCustomObject**: カスタムオブジェクトを作成
+
+パイプラインの威力：
+```powershell
+1..100 |
+    Where-Object { $_ % 3 -eq 0 } |
+    ForEach-Object { $_ * 2 } |
+    Measure-Object -Sum
+```
 
 ## 次のステップ
 

@@ -39,7 +39,7 @@ function Rotate-Log {
 # ログを書き込む
 1..10 | ForEach-Object {
     Rotate-Log
-    Add-Content -Path $logFile -Value "Log entry $_: $(Get-Date)"
+    Add-Content -Path $logFile -Value "Log entry ${_}: $(Get-Date)"
 }
 
 Write-Host "ログファイル:"

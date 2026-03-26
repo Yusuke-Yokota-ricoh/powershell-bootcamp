@@ -2,6 +2,17 @@
 
 この章で学ぶ内容は、すべてクロスプラットフォーム（Windows/Linux/macOS）で動作します。
 
+## この章で学ぶこと
+
+- ✅ ファイル・ディレクトリの一覧取得（Get-ChildItem）
+- ✅ パス操作（Join-Path、Split-Path）
+- ✅ ファイルの作成・読み込み・書き込み
+- ✅ ファイルのコピー・移動・削除
+- ✅ テキスト検索（Select-String）
+- ✅ クロスプラットフォーム対応
+
+所要時間: 約60分
+
 ## 1. ファイルとディレクトリの一覧取得
 
 ### Get-ChildItem
@@ -486,9 +497,27 @@ pwsh exercises/solutions/ch04-files-level1.ps1
 3. "test.txt"に"Hello, PowerShell!"と書き込んでください
 4. "test.txt"の内容を読み込んで表示してください
 
+## この章で学んだこと
+
+✅ **ファイル一覧**: `Get-ChildItem`（エイリアス: `ls`）、`-Filter`、`-Recurse`
+✅ **パス操作**: `Join-Path`（クロスプラットフォーム）、`Split-Path`
+✅ **存在確認**: `Test-Path`
+✅ **ファイル作成**: `New-Item -ItemType File/Directory`
+✅ **読み込み**: `Get-Content`（全体または行単位）
+✅ **書き込み**: `Set-Content`（上書き）、`Add-Content`（追記）
+✅ **操作**: `Copy-Item`、`Move-Item`、`Remove-Item`
+✅ **検索**: `Select-String`（grepに相当）
+
+クロスプラットフォーム対応：
+- ✅ `Join-Path` を使う（`/` や `\` を直接書かない）
+- ✅ `$HOME` でホームディレクトリを取得
+- ✅ `$IsWindows`、`$IsLinux`、`$IsMacOS` で判定
+
+⚠️ 注意: `Remove-Item -Recurse` は取り消せません！
+
 ## 次のステップ
 
-**次の章（高度なトピック）は準備中です。**
+[高度なトピック](05-advanced.md)に進んでください。
 
-ファイル操作はスクリプトの基本です。ログ管理、バックアップ、データ処理など、
-実用的なスクリプトを作れるようになりましょう！
+エラーハンドリング、正規表現、モジュール、パフォーマンス最適化など、
+実践的なスクリプト開発に必要な高度なテクニックを学びます！
