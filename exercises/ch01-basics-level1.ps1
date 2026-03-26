@@ -52,4 +52,4 @@ Write-Host "合計: ${total}円"
 
 
 Write-Host "`n=== 完了 ===" -ForegroundColor Green
-Write-Host "解答例: pwsh exercises/solutions/01-level1-fill.ps1"
+Write-Host "解答例: pwsh exercises/solutions/ch01-basics-level1.ps1"

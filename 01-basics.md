@@ -1,10 +1,22 @@
 # PowerShell 基本構文
 
+この章で学ぶ内容は、すべてクロスプラットフォーム（Windows/Linux/macOS）で動作します。
+
 ## 1. Hello World
 
 ```powershell
 Write-Host "Hello, World!"
 # 出力: Hello, World!
+```
+
+**今すぐ試す**: PowerShellを起動して、上のコードを入力してみましょう！
+
+```bash
+# PowerShellを起動
+pwsh
+
+# コマンドを入力
+Write-Host "Hello, World!"
 ```
 
 ## 2. 変数
@@ -284,6 +296,25 @@ Write-Host "${count}apples"
 ```
 
 ## 練習問題
+
+この章で学んだ内容を練習しましょう。`exercises/` フォルダに4つのレベルの問題があります：
+
+- **★ レベル1**: [ch01-basics-level1.ps1](exercises/ch01-basics-level1.ps1) - 穴埋め問題
+- **★★ レベル2**: [ch01-basics-level2.ps1](exercises/ch01-basics-level2.ps1) - エラー修正
+- **★★★ レベル3**: [ch01-basics-level3.ps1](exercises/ch01-basics-level3.ps1) - 実装問題
+- **★★★★ レベル4**: [ch01-basics-level4.ps1](exercises/ch01-basics-level4.ps1) - 応用問題
+
+```bash
+# 練習問題を開く
+code exercises/ch01-basics-level1.ps1
+
+# 解答例を確認
+pwsh exercises/solutions/ch01-basics-level1.ps1
+```
+
+### 簡単な確認問題
+
+ファイルを開く前に、以下を自分で試してみましょう：
 
 1. 自分の名前と年齢を変数に格納し、出力してください
 2. 1から10までの数字を出力するループを書いてください

@@ -86,4 +86,4 @@ Write-Host "パスワード: $password"
 
 
 Write-Host "`n=== 完了 ===" -ForegroundColor Red
-Write-Host "解答例: pwsh exercises/solutions/04-level4-advanced.ps1"
+Write-Host "解答例: pwsh exercises/solutions/ch01-basics-level4.ps1"

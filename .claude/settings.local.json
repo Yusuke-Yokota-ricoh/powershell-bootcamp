@@ -9,7 +9,8 @@
       "Bash(pwsh /home/yokota/Claude-Test/PowerShell/exercises/solutions/04-level4-advanced.ps1)",
       "Bash(pwsh /home/yokota/Claude-Test/PowerShell/exercises/solutions/02-level2-fix.ps1)",
       "Bash(pwsh /home/yokota/Claude-Test/PowerShell/exercises/02-level2-fix.ps1)",
-      "Bash(pwsh /home/yokota/Claude-Test/PowerShell/exercises/01-level1-fill.ps1)"
+      "Bash(pwsh /home/yokota/Claude-Test/PowerShell/exercises/01-level1-fill.ps1)",
+      "Bash(pwsh /home/yokota/Claude-Test/PowerShell/examples/05-functions.ps1)"
     ]
   }
 }

@@ -65,4 +65,4 @@ Write-Host "`n[問題4] 偶数・奇数判定" -ForegroundColor Cyan
 
 
 Write-Host "`n=== 完了 ===" -ForegroundColor Magenta
-Write-Host "解答例: pwsh exercises/solutions/03-level3-implement.ps1"
+Write-Host "解答例: pwsh exercises/solutions/ch01-basics-level3.ps1"

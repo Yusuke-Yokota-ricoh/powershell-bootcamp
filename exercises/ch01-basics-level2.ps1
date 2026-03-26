@@ -69,4 +69,4 @@ if ($score >= 60) {
 
 
 Write-Host "`n=== 完了 ===" -ForegroundColor Yellow
-Write-Host "解答例: pwsh exercises/solutions/02-level2-fix.ps1"
+Write-Host "解答例: pwsh exercises/solutions/ch01-basics-level2.ps1"
