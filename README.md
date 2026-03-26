@@ -260,6 +260,7 @@ chmod +x script.ps1
 ```
 PowerShell/
 ├── README.md                    # このファイル
+├── CONTRIBUTING.md              # コントリビューションガイド
 ├── install_powershell.sh        # Linuxインストールスクリプト
 │
 ├── 01-basics.md                 # 第1章: 基本構文
@@ -272,7 +273,9 @@ PowerShell/
 │   ├── GUIDES.md                # 学習・指導の総合ガイド
 │   ├── CHEATSHEET.md            # クイックリファレンス
 │   ├── COMMON-ERRORS.md         # よくあるエラー集
-│   └── PROGRESS.md              # 学習進捗チェックリスト
+│   ├── PROGRESS.md              # 学習進捗チェックリスト
+│   ├── RECIPES.md               # 実践レシピ集
+│   └── BEST-PRACTICES.md        # ベストプラクティスガイド
 │
 ├── examples/                    # サンプルコード（実行可能）
 │   ├── 01-hello.ps1 ... 08-advanced.ps1
@@ -343,6 +346,8 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 - **[docs/CHEATSHEET.md](docs/CHEATSHEET.md)** - 1ページクイックリファレンス（印刷推奨）
 - **[docs/COMMON-ERRORS.md](docs/COMMON-ERRORS.md)** - よくあるエラー20選と解決方法
 - **[docs/PROGRESS.md](docs/PROGRESS.md)** - 学習進捗チェックリスト
+- **[docs/RECIPES.md](docs/RECIPES.md)** - 実践レシピ集（ログ分析、バックアップ、CSV処理など）
+- **[docs/BEST-PRACTICES.md](docs/BEST-PRACTICES.md)** - ベストプラクティスガイド（命名規則、エラーハンドリング、セキュリティ）
 
 ### 🛠️ ツール
 - **[tools/validate.ps1](tools/validate.ps1)** - 練習問題の自動テスト・採点ツール
@@ -380,6 +385,24 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
   - プロジェクト3: システム監視ツール
   - プロジェクト4: CSVデータ処理ツール
   - プロジェクト5: 自由課題
+
+## 🤝 コントリビューション
+
+このプロジェクトへの貢献を歓迎します！
+
+- **誤字脱字の修正**
+- **新しい章や練習問題の追加**
+- **サンプルコードの改善**
+- **ドキュメントの拡充**
+
+詳しくは **[CONTRIBUTING.md](CONTRIBUTING.md)** をご覧ください。
+
+貢献方法：
+1. このリポジトリをフォーク
+2. 新しいブランチを作成（`git checkout -b feature/amazing-feature`）
+3. 変更をコミット（`git commit -m 'Add amazing feature'`）
+4. ブランチにプッシュ（`git push origin feature/amazing-feature`）
+5. Pull Requestを作成
 
 ## 参考リンク
 
